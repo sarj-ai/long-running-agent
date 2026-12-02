@@ -15,6 +15,7 @@ from typing import TYPE_CHECKING
 
 from long_running_agent.process import DEVNULL, PIPE, run as native_run, spawn
 from long_running_agent.runtime import codex_panes as panes
+from pydantic import JsonValue, RootModel
 import pytest
 
 
@@ -349,6 +350,78 @@ def test_durable_private_recovery_precedes_stop_and_only_native_targeted_replace
     assert PROMPT not in calls[1]
     assert report.outcomes[0].state == "reopened"
     assert readiness == [99]
+
+
+@pytest.mark.parametrize("case", ["create", "replace", "file-sync", "directory-sync"])
+def test_checkpoint_is_committed_before_replacing_pane(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, case: str
+) -> None:
+    fixture = fixture_process(tmp_path, monkeypatch)
+    checkpoint = tmp_path / "receipts/pane-checkpoint.json"
+    plan = replace(panes.plan_panes(proc=fixture.proc), checkpoint=checkpoint)
+    previous = None if case == "create" else '{"version":1,"targets":[]}\n'
+    if previous is not None:
+        checkpoint.parent.mkdir(mode=0o700)
+        checkpoint.write_text(previous)
+        checkpoint.chmod(0o600)
+
+    native_sync = os.fsync
+    synced_files: list[os.stat_result] = []
+    synced_receipts: list[str] = []
+    dispatched: list[panes.PaneTarget] = []
+
+    def sync(descriptor: int) -> None:
+        metadata = os.fstat(descriptor)
+        if stat.S_ISDIR(metadata.st_mode):
+            assert os.path.samestat(metadata, checkpoint.parent.stat())
+            assert synced_files
+            assert os.path.samestat(synced_files[-1], checkpoint.stat())
+            receipt = checkpoint.read_text()
+            if case == "directory-sync":
+                message = "fixture directory-sync failure"
+                raise OSError(message)
+            native_sync(descriptor)
+            synced_receipts.append(receipt)
+            return
+
+        assert (checkpoint.read_text() if checkpoint.exists() else None) == previous
+        if case == "file-sync":
+            message = "fixture file-sync failure"
+            raise OSError(message)
+        native_sync(descriptor)
+        synced_files.append(metadata)
+
+    def dispatch(target: panes.PaneTarget, *, proc: Path, timeout: float) -> None:
+        assert proc == fixture.proc
+        assert timeout > 0
+        assert synced_receipts
+        assert synced_receipts[-1] == checkpoint.read_text()
+        dispatched.append(target)
+
+    monkeypatch.setattr(  # sarj-noqa: SARJ445 -- Observe and interrupt native sync while the shared writer and restart path execute.
+        os, "fsync", sync
+    )
+    if case in {"file-sync", "directory-sync"}:
+        with pytest.raises(OSError, match=f"fixture {case} failure"):
+            panes.restart_panes(plan, proc=fixture.proc, replacement=dispatch)
+        assert not dispatched
+    else:
+        panes.restart_panes(plan, proc=fixture.proc, replacement=dispatch)
+        assert dispatched == list(plan.targets)
+
+    if case == "file-sync":
+        assert checkpoint.read_text() == previous
+    else:
+        receipt = RootModel[dict[str, JsonValue]].model_validate_json(checkpoint.read_bytes()).root
+        assert receipt["version"] == 1
+        targets = receipt["targets"]
+        assert isinstance(targets, list)
+        (target,) = targets
+        assert isinstance(target, dict)
+        assert target["thread_id"] == ROOT_ID
+    assert stat.S_IMODE(checkpoint.stat().st_mode) == 0o600
+    assert stat.S_IMODE(checkpoint.parent.stat().st_mode) == 0o700
+    assert list(checkpoint.parent.iterdir()) == [checkpoint]
 
 
 def test_stop_failure_preserves_recovery_and_never_starts_a_second_writer(
