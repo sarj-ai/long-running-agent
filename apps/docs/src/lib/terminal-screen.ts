@@ -1,4 +1,4 @@
-import type { Line, Pane, TerminalDemo } from "./terminal-demo";
+import type { Line, Pane, PaneId, TabId, TerminalDemo } from "./terminal-demo";
 import { printable, type TerminalInput } from "./terminal-input.ts";
 
 export type DemoMode =
@@ -20,14 +20,16 @@ interface Cell {
   text: string;
 }
 
-export interface HitTarget {
-  action: "new-tab" | "pane" | "tab";
+export type HitTarget = {
   height: number;
-  id: string;
   width: number;
   x: number;
   y: number;
-}
+} & (
+  | { action: "new-tab"; id: "" }
+  | { action: "pane"; id: PaneId }
+  | { action: "tab"; id: TabId }
+);
 
 export interface ScreenState {
   columns: number;
@@ -481,7 +483,7 @@ function drawPane(screen: Screen, state: ScreenState, area: PaneArea): void {
   const bottom = area.y + area.height - 1;
   if (pane.mode === "codex")
     drawCodex(screen, state, area, top, bottom, active);
-  else drawShell(screen, state, area, top, bottom, active, framed);
+  else drawShell(screen, state, area, top, bottom, { active, framed });
 }
 
 function drawCodex(
@@ -605,8 +607,7 @@ function drawShell(
   area: PaneArea,
   top: number,
   bottom: number,
-  active: boolean,
-  framed: boolean,
+  { active, framed }: { active: boolean; framed: boolean },
 ): void {
   const content = transcript(area.pane.lines, Math.max(1, area.width));
   const available = Math.max(0, area.height - (framed ? 5 : 3));

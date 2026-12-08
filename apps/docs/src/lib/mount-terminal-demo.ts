@@ -2,7 +2,12 @@ import { FitAddon } from "@xterm/addon-fit";
 import { Terminal } from "@xterm/xterm";
 import TERMINAL_STYLES from "@xterm/xterm/css/xterm.css?url";
 
-import { type FocusDirection, type Tab, TerminalDemo } from "./terminal-demo";
+import {
+  type FocusDirection,
+  type Tab,
+  TabIdSchema,
+  TerminalDemo,
+} from "./terminal-demo";
 import { TerminalInput } from "./terminal-input";
 import {
   type DemoMode,
@@ -746,7 +751,7 @@ export async function mountTerminalDemo(root: HTMLElement): Promise<void> {
           .tab;
       if (id) {
         lockAfter(() => {
-          demo.selectTab(id);
+          demo.selectTab(TabIdSchema.parse(id));
         });
         focusTerminal();
       }

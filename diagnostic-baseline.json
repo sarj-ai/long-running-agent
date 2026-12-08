@@ -1,9 +1,9 @@
 {
   "schemaVersion": 2,
   "provenance": {
-    "bundleVersion": "9.76.1",
+    "bundleVersion": "9.312.0",
     "consumerBaseSha": "4872c70d1f6a30a0e624a6be0dcb2feb696b3b64",
-    "catalogDigest": "96079a17cc322df93d6319b06c66649474e157642d9aeb14d86fa49dc3e614d9"
+    "catalogDigest": "751c0a4a09a2db4f657d5f775aa81daec7183d43a5949b3f319a2ed2ac3677db"
   },
   "diagnostics": [
     {
@@ -1314,34 +1314,6 @@
       "ruleId": "prefer-single-parametrize-contract",
       "path": "tests/runtime/test_host.py",
       "count": 1
-    },
-    {
-      "fingerprint": "b25c0c34a02f7ecfa7ca9e39af2b1dc2decf8e8f020263f8413f8e70e8771397",
-      "source": "sarj-python-lint",
-      "ruleId": "prefer-typed-mapping-get",
-      "path": "packages/long-running-agent/src/long_running_agent/runtime/admin_worker.py",
-      "count": 10
-    },
-    {
-      "fingerprint": "5b7d9ad16d1b80195587fc85ae730233111204a080a8920663f41b2fcbfc7da3",
-      "source": "sarj-python-lint",
-      "ruleId": "prefer-typed-mapping-get",
-      "path": "packages/long-running-agent/src/long_running_agent/runtime/cleanup_probe.py",
-      "count": 1
-    },
-    {
-      "fingerprint": "5ee99514e1482dd7a85e24cc2e22721760aa6eb56ba9ea38ba6aba7b16064a55",
-      "source": "sarj-python-lint",
-      "ruleId": "prefer-typed-mapping-get",
-      "path": "packages/long-running-agent/src/long_running_agent/runtime/maintenance_worker.py",
-      "count": 3
-    },
-    {
-      "fingerprint": "639227912ebda074a4dec512cf99de1f8dc370edcd7cf55de4db2b0073c357be",
-      "source": "sarj-python-lint",
-      "ruleId": "prefer-typed-mapping-get",
-      "path": "scripts/generate_docs.py",
-      "count": 4
     },
     {
       "fingerprint": "07a8dd3b3fc81555b7fdb0f61f5540284369ec5fbc8bfb79a05aff4f980f4432",
