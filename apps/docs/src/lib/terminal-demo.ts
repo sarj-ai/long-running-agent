@@ -1,5 +1,9 @@
-export type TabId = string;
-export type PaneId = string;
+import { z } from "astro/zod";
+
+export const TabIdSchema = z.string().brand<"TabId">();
+export const PaneIdSchema = z.string().brand<"PaneId">();
+export type TabId = z.infer<typeof TabIdSchema>;
+export type PaneId = z.infer<typeof PaneIdSchema>;
 export type SplitDirection = "horizontal" | "vertical";
 export type FocusDirection = "down" | "left" | "right" | "up";
 
@@ -55,6 +59,9 @@ const MAX_LINES = 32;
 const MAX_TABS = 9;
 const MAX_NAME_LENGTH = 30;
 const TASK_DURATION_MS = 2200;
+const DOCS_TAB_ID = TabIdSchema.parse("docs");
+const TESTS_TAB_ID = TabIdSchema.parse("tests");
+const SHELL_TAB_ID = TabIdSchema.parse("shell");
 const CONNECT_COMMANDS: ReadonlySet<string> = new Set([
   "sarj-connect terminal",
   "vm",
@@ -80,11 +87,17 @@ function shortName(text: string): string {
 }
 
 function makePane(
-  id: PaneId,
+  id: string,
   mode: Pane["mode"] = "shell",
   lines: Line[] = [],
 ): Pane {
-  return { id, mode, lines, busy: false, name: "Pane #1" };
+  return {
+    id: PaneIdSchema.parse(id),
+    mode,
+    lines,
+    busy: false,
+    name: "Pane #1",
+  };
 }
 
 function makeTab(id: TabId, name: string, pane: Pane): Tab {
@@ -101,8 +114,8 @@ function makeTab(id: TabId, name: string, pane: Pane): Tab {
 
 function initialTabs(): Partial<Record<TabId, Tab>> {
   return {
-    docs: makeTab(
-      "docs",
+    [DOCS_TAB_ID]: makeTab(
+      DOCS_TAB_ID,
       "docs",
       makePane("docs-1", "codex", [
         { kind: "command", text: "› Simplify the README" },
@@ -112,15 +125,15 @@ function initialTabs(): Partial<Record<TabId, Tab>> {
         },
       ]),
     ),
-    tests: makeTab(
-      "tests",
+    [TESTS_TAB_ID]: makeTab(
+      TESTS_TAB_ID,
       "tests",
       makePane("tests-1", "codex", [
         { kind: "command", text: "› Run the tests" },
         { kind: "success", text: "12 passed in 0.42s. Everything is green." },
       ]),
     ),
-    shell: makeTab("shell", "shell", makePane("shell-1")),
+    [SHELL_TAB_ID]: makeTab(SHELL_TAB_ID, "shell", makePane("shell-1")),
   };
 }
 
@@ -140,17 +153,17 @@ function response(task: string): string {
 export class TerminalDemo implements DemoActions {
   attached = false;
   connectedBefore = false;
-  active: TabId = "docs";
+  active: TabId = DOCS_TAB_ID;
   localLines: Line[] = [];
   tabs: Partial<Record<TabId, Tab>> = initialTabs();
   status = "";
   readonly #onChange: () => void;
   readonly #timers = new Map<PaneId, ReturnType<typeof setTimeout>>();
-  #order: TabId[] = ["docs", "tests", "shell"];
+  #order: TabId[] = [DOCS_TAB_ID, TESTS_TAB_ID, SHELL_TAB_ID];
   #tabIds = new Map<TabId, number>([
-    ["docs", 0],
-    ["tests", 1],
-    ["shell", 2],
+    [DOCS_TAB_ID, 0],
+    [TESTS_TAB_ID, 1],
+    [SHELL_TAB_ID, 2],
   ]);
   #tabHistory: TabId[] = [];
   #nextId = 4;
@@ -245,7 +258,7 @@ export class TerminalDemo implements DemoActions {
       return;
     }
     const number = Math.max(-1, ...this.#tabIds.values()) + 1;
-    const id = `tab-${String(number + 1)}`;
+    const id = TabIdSchema.parse(`tab-${String(number + 1)}`);
     const tab = makeTab(
       id,
       `Tab #${String(number + 1)}`,
@@ -276,7 +289,7 @@ export class TerminalDemo implements DemoActions {
       this.#announce("Tab closed.");
       return;
     }
-    const id = "tab-1";
+    const id = TabIdSchema.parse("tab-1");
     const fresh = makeTab(
       id,
       "Tab #1",
@@ -397,14 +410,14 @@ export class TerminalDemo implements DemoActions {
     this.#clearTimers();
     this.attached = false;
     this.connectedBefore = false;
-    this.active = "docs";
+    this.active = DOCS_TAB_ID;
     this.localLines = [];
     this.tabs = initialTabs();
-    this.#order = ["docs", "tests", "shell"];
+    this.#order = [DOCS_TAB_ID, TESTS_TAB_ID, SHELL_TAB_ID];
     this.#tabIds = new Map([
-      ["docs", 0],
-      ["tests", 1],
-      ["shell", 2],
+      [DOCS_TAB_ID, 0],
+      [TESTS_TAB_ID, 1],
+      [SHELL_TAB_ID, 2],
     ]);
     this.#tabHistory = [];
     this.#nextId = 4;
@@ -539,9 +552,10 @@ export class TerminalDemo implements DemoActions {
   #focusAdjacentTab(direction: "left" | "right"): void {
     const index = this.#order.indexOf(this.active);
     const offset = direction === "right" ? 1 : -1;
-    const id =
-      this.#order[(index + offset + this.#order.length) % this.#order.length];
-    if (!id || id === this.active) return;
+    const id = this.#order.at(
+      (index + offset + this.#order.length) % this.#order.length,
+    );
+    if (id === undefined || id === this.active) return;
     this.#focusTab(id);
     const destination = this.currentTab;
     if (destination.split === "vertical") {

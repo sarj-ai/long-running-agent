@@ -1,7 +1,11 @@
 import assert from "node:assert/strict";
 import { test, type TestContext } from "node:test";
 
-import { TerminalDemo } from "./terminal-demo.ts";
+import { PaneIdSchema, TabIdSchema, TerminalDemo } from "./terminal-demo.ts";
+
+const DOCS_TAB_ID = TabIdSchema.parse("docs");
+const TESTS_TAB_ID = TabIdSchema.parse("tests");
+const SHELL_TAB_ID = TabIdSchema.parse("shell");
 
 function terminalModelFixture(context: TestContext): TerminalDemo {
   context.mock.timers.enable({ apis: ["setTimeout"] });
@@ -69,7 +73,7 @@ await test("sample conversations never start background tasks automatically", (c
 await test("plain shell starts Codex explicitly and slash exit returns to that shell", (context) => {
   const demo = terminalModelFixture(context);
   connect(demo);
-  demo.selectTab("shell");
+  demo.selectTab(SHELL_TAB_ID);
   assert.equal(demo.suggestedInput, "");
   demo.submit("codex");
   assert.equal(demo.currentPane.mode, "codex");
@@ -143,7 +147,7 @@ await test("local and pane transcripts stay bounded after repeated commands", (c
     demo.submit(`unknown ${String(index)}`);
   assert.equal(demo.localLines.length, 32);
   connect(demo);
-  demo.selectTab("shell");
+  demo.selectTab(SHELL_TAB_ID);
   for (let index = 0; index < 50; index += 1) demo.submit("pwd");
   assert.equal(demo.currentPane.lines.length, 32);
   assert.equal(demo.currentPane.lines[0]?.text, "❯ pwd");
@@ -154,7 +158,7 @@ await test("background completion keeps selection and the other transcript uncha
   connect(demo);
   demo.submit("Simplify the README");
   const docs = demo.currentPane;
-  demo.selectTab("tests");
+  demo.selectTab(TESTS_TAB_ID);
   const before = structuredClone(demo.currentPane);
   context.mock.timers.tick(2199);
   assert.equal(docs.busy, true);
@@ -167,7 +171,7 @@ await test("background completion keeps selection and the other transcript uncha
 await test("detach and reconnect preserve active tab and pending task deadlines", (context) => {
   const demo = terminalModelFixture(context);
   connect(demo);
-  demo.selectTab("tests");
+  demo.selectTab(TESTS_TAB_ID);
   demo.submit("Run the tests");
   context.mock.timers.tick(400);
   const before = structuredClone(demo.orderedTabs);
@@ -203,7 +207,7 @@ await test("reset clears every pending pane task and restores the sample session
   const demo = terminalModelFixture(context);
   connect(demo);
   demo.submit("Simplify the README");
-  demo.selectTab("tests");
+  demo.selectTab(TESTS_TAB_ID);
   demo.submit("Run the tests");
   demo.splitPane("horizontal");
   demo.renameTab("Changed");
@@ -247,7 +251,7 @@ await test("slash help and clear are scoped to Codex and unknown slashes start n
   demo.submit("/clear");
   assert.deepEqual(demo.currentPane.lines, []);
   assert.equal(demo.currentPane.mode, "codex");
-  demo.selectTab("shell");
+  demo.selectTab(SHELL_TAB_ID);
   demo.submit("/exit");
   assert.equal(demo.currentPane.mode, "shell");
   assert.equal(demo.attached, true);
@@ -256,7 +260,7 @@ await test("slash help and clear are scoped to Codex and unknown slashes start n
 await test("shell commands use tab cwd and clear and exit match the focused pane", (context) => {
   const demo = terminalModelFixture(context);
   connect(demo);
-  demo.selectTab("shell");
+  demo.selectTab(SHELL_TAB_ID);
   demo.submit("pwd");
   assert.equal(demo.currentPane.lines.at(-1)?.text, "~/demo/shell");
   demo.submit("ls");
@@ -291,8 +295,8 @@ await test("new tabs allocate above current IDs and safely reuse a closed latest
 await test("closing a tab returns to the previous visited tab or first remaining tab", (context) => {
   const demo = terminalModelFixture(context);
   connect(demo);
-  demo.selectTab("shell");
-  demo.selectTab("tests");
+  demo.selectTab(SHELL_TAB_ID);
+  demo.selectTab(TESTS_TAB_ID);
   demo.submit("Run the tests");
   const closed = demo.currentPane;
   demo.closeTab();
@@ -301,15 +305,15 @@ await test("closing a tab returns to the previous visited tab or first remaining
   assert.deepEqual(closed.lines, before);
   assert.equal(closed.busy, false);
   assert.equal(demo.active, "shell");
-  assert.equal(demo.tabs.tests, undefined);
+  assert.equal(demo.tabs[TESTS_TAB_ID], undefined);
   demo.reset();
   connect(demo);
   demo.closeTab();
   assert.equal(demo.active, "tests");
   demo.reset();
   connect(demo);
-  demo.selectTab("shell");
-  demo.selectTab("tests");
+  demo.selectTab(SHELL_TAB_ID);
+  demo.selectTab(TESTS_TAB_ID);
   demo.detach();
   connect(demo);
   demo.closeTab();
@@ -319,7 +323,7 @@ await test("closing a tab returns to the previous visited tab or first remaining
 await test("closing the final tab ends the session and reconnect creates a fresh empty shell", (context) => {
   const demo = terminalModelFixture(context);
   connect(demo);
-  for (const id of ["docs", "tests", "shell"]) {
+  for (const id of [DOCS_TAB_ID, TESTS_TAB_ID, SHELL_TAB_ID]) {
     demo.selectTab(id);
     demo.closeTab();
   }
@@ -368,7 +372,7 @@ await test("left and right focus panes first then move between adjacent tabs wit
   assert.equal(demo.active, "tests");
   demo.splitPane("vertical");
   const testsLeft = demo.currentTab.panes.at(0)?.id;
-  demo.selectTab("docs");
+  demo.selectTab(DOCS_TAB_ID);
   const docsRight = demo.currentPane.id;
   demo.moveFocus("right");
   assert.equal(demo.currentPane.id, testsLeft);
@@ -418,9 +422,9 @@ await test("fullscreen is tab-local and survives detach and reconnect", (context
   connect(demo);
   demo.splitPane("vertical");
   demo.toggleFullscreen();
-  demo.selectTab("tests");
+  demo.selectTab(TESTS_TAB_ID);
   assert.equal(demo.currentTab.fullscreen, false);
-  demo.selectTab("docs");
+  demo.selectTab(DOCS_TAB_ID);
   assert.equal(demo.currentTab.fullscreen, true);
   const activePane = demo.currentPane.id;
   demo.detach();
@@ -433,7 +437,7 @@ await test("fullscreen is tab-local and survives detach and reconnect", (context
 
 await test("renames are printable and bounded while invalid or detached selection is inert", (context) => {
   const demo = terminalModelFixture(context);
-  demo.selectTab("shell");
+  demo.selectTab(SHELL_TAB_ID);
   assert.equal(demo.active, "docs");
   connect(demo);
   demo.renameTab(`\u{1B}]title\u{7} ${"🦊".repeat(40)}`);
@@ -446,8 +450,8 @@ await test("renames are printable and bounded while invalid or detached selectio
     [...new Intl.Segmenter().segment(demo.currentTab.name)].length,
     30,
   );
-  demo.selectTab("missing");
-  demo.selectPane("missing");
+  demo.selectTab(TabIdSchema.parse("missing"));
+  demo.selectPane(PaneIdSchema.parse("missing"));
   assert.equal(demo.active, "docs");
   demo.submit("/exit");
   assert.equal(demo.currentPane.name, "[2J Agent");
