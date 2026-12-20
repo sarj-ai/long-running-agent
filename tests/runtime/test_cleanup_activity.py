@@ -36,7 +36,7 @@ def native_database(store: Path, threads: Sequence[SavedThread] = ()) -> Path:
     store.mkdir(parents=True, exist_ok=True, mode=0o700)
     database = store / "state_5.sqlite"
     with closing(sqlite3.connect(database)) as connection:
-        connection.executescript(  # sarj-noqa: SARJ429 -- Bootstrap the external native Codex metadata schema; cleanup has no database writer API.
+        connection.executescript(
             "CREATE TABLE threads (id TEXT PRIMARY KEY,cwd TEXT NOT NULL,created_at INTEGER NOT NULL,updated_at INTEGER NOT NULL,archived INTEGER NOT NULL,source TEXT NOT NULL);"
             "CREATE TABLE project_roots (project_id TEXT NOT NULL,position INTEGER NOT NULL,path TEXT NOT NULL);"
             "CREATE TABLE backfill_state (id INTEGER PRIMARY KEY,status TEXT NOT NULL);"
@@ -345,9 +345,7 @@ def test_unknown_native_schema_is_not_treated_as_empty_activity(home: Path) -> N
     store = home / ".codex"
     store.mkdir()
     with closing(sqlite3.connect(store / "state_5.sqlite")) as connection:
-        connection.execute(  # sarj-noqa: SARJ429 -- Deliberately bootstrap an incompatible native database schema to verify fail-closed handling.
-            "CREATE TABLE threads (cwd TEXT)"
-        )
+        connection.execute("CREATE TABLE threads (cwd TEXT)")
         connection.commit()
     with pytest.raises(RuntimeError, match="database schema is unknown"):
         activity.collect(home)
@@ -509,9 +507,7 @@ def test_skipped_native_rollout_does_not_prove_saved_activity_empty(home: Path) 
 def test_unknown_backfill_view_is_rejected_before_reading_its_values(home: Path) -> None:
     database = native_database(home / ".codex")
     with closing(sqlite3.connect(database)) as connection:
-        connection.executescript(  # sarj-noqa: SARJ429 -- Replace the external completeness table with a view to exercise schema drift at the native boundary.
-            "DROP TABLE backfill_state;CREATE VIEW backfill_state AS SELECT 'complete' AS status;"
-        )
+        connection.executescript("DROP TABLE backfill_state;CREATE VIEW backfill_state AS SELECT 'complete' AS status;")
         connection.commit()
     with pytest.raises(RuntimeError, match="completeness metadata schema is unknown"):
         activity.collect(home)

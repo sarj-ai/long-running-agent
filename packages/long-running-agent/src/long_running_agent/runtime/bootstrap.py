@@ -277,8 +277,7 @@ def main() -> None:
     paths = HostPaths(Path("/"))
     if paths.ready.is_file():
         return
-    log = paths.path("/var/log/sarj-codex-bootstrap.log")
-    with log.open("a", encoding="utf-8") as stream:
+    with paths.path("/var/log/sarj-codex-bootstrap.log").open("a", encoding="utf-8") as stream:
         os.dup2(stream.fileno(), sys.stdout.fileno())
         os.dup2(stream.fileno(), sys.stderr.fileno())
         if bootstrap(paths, execute):
