@@ -1,12 +1,12 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { mock, test } from "node:test";
 
 import { TerminalDemo } from "./terminal-demo.ts";
 import { TerminalInput } from "./terminal-input.ts";
 import { terminalScreen } from "./terminal-screen.ts";
 
 function sampleWithoutBrowser() {
-  const demo = new TerminalDemo(() => undefined);
+  const demo = new TerminalDemo(mock.fn());
   demo.submit("sarj-connect terminal");
   const input = new TerminalInput();
   input.context(demo.currentPane.id, "");

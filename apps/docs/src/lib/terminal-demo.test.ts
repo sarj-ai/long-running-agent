@@ -9,7 +9,7 @@ const SHELL_TAB_ID = TabIdSchema.parse("shell");
 
 function terminalModelFixture(context: TestContext): TerminalDemo {
   context.mock.timers.enable({ apis: ["setTimeout"] });
-  const demo = new TerminalDemo(() => undefined);
+  const demo = new TerminalDemo(context.mock.fn());
   context.after(() => {
     demo.dispose();
   });
