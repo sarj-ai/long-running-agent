@@ -1,9 +1,9 @@
 {
   "schemaVersion": 2,
   "provenance": {
-    "bundleVersion": "9.748.0",
-    "consumerBaseSha": "03846ff9668cef748100bb2d695d5f06cbc5fd19",
-    "catalogDigest": "06ca7a7c5428f08d971418c08fe27d3d830f62e90d4e5afc46eb00806093eb28"
+    "bundleVersion": "9.807.0",
+    "consumerBaseSha": "8123036e97b7e450d5a0f35f79bf376e5be5af26",
+    "catalogDigest": "2062003f70652bbdfb4de0dbcd067416d496e69193d7c6ad53d936ed1780e411"
   },
   "diagnostics": [
     {
@@ -922,6 +922,13 @@
       "ruleId": "inline-single-use-local",
       "path": "scripts/generate_docs.py",
       "count": 1
+    },
+    {
+      "fingerprint": "81d71612572f39aca7590a0b8bc89464a06f8b011689a46f9f6c16edbe71a2f4",
+      "source": "sarj-python-lint",
+      "ruleId": "limit-requires-order-by",
+      "path": "packages/long-running-agent/src/long_running_agent/runtime/cleanup_activity.py",
+      "count": 3
     },
     {
       "fingerprint": "05db6d910527f1355d17ff825311639e33c1ccc62ea4cbdcf37f0e17368766e3",
@@ -2726,6 +2733,13 @@
       "fingerprint": "e5e9d8ed24cda62ab126f8c93da21553299c6a4baa77efdae128471539f62845",
       "source": "sarj-python-lint",
       "ruleId": "prefer-collection-comprehension",
+      "path": "packages/long-running-agent/src/long_running_agent/runtime/cleanup.py",
+      "count": 1
+    },
+    {
+      "fingerprint": "b35fdf76a2d53e3980a4a9cf53657b43f2013f91d368403203b580fc7f938371",
+      "source": "sarj-python-lint",
+      "ruleId": "prefer-contextvar-token-with",
       "path": "packages/long-running-agent/src/long_running_agent/runtime/cleanup.py",
       "count": 1
     },
@@ -6503,6 +6517,13 @@
       "count": 1
     },
     {
+      "fingerprint": "15de4e0dd013a2d16c3225bbf7150b940f5e54d2af58ed6c5972211e01718f27",
+      "source": "sarj-python-lint",
+      "ruleId": "require-bounded-fetchall",
+      "path": "packages/long-running-agent/src/long_running_agent/runtime/cleanup_activity.py",
+      "count": 2
+    },
+    {
       "fingerprint": "332d1dbd80a000c24d3f952d2a9158a47634327c0065688660beed80d25c5c23",
       "source": "sarj-python-lint",
       "ruleId": "require-entry-point-lifecycle",
@@ -7091,10 +7112,10 @@
       "count": 1
     },
     {
-      "fingerprint": "20edc5c428573afa50839477473aa4a9c712f504583018f0a3cf6f3fa34e9e0c",
+      "fingerprint": "75a07161db5dd4c8ed5d444ec5557b1b1f07a3935cba0b24c83744e67bd6aaa9",
       "source": "terraform",
       "ruleId": "validate",
-      "path": "terraform",
+      "path": "terraform/versions.tf",
       "count": 1
     },
     {
