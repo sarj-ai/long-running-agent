@@ -55,7 +55,6 @@ const COLORS = {
   cyan: "#94e2d5",
   blue: "#89b4fa",
   yellow: "#f9e2af",
-  pink: "#f38ba8",
 } as const;
 const SEGMENTS = new Intl.Segmenter(undefined, { granularity: "grapheme" });
 const ESC = "\u{1B}";

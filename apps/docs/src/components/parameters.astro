@@ -9,31 +9,52 @@ const { parameters: PARAMETERS } = Astro.props;
 const VISIBLE_PARAMETERS = PARAMETERS.filter((parameter) => !parameter.hidden);
 ---
 
-{
-  VISIBLE_PARAMETERS.length > 0 && (
-    <div aria-label="Reference table" class="reference-table-wrap" role="region" tabindex="0">
-      <table class="reference-table">
-        <caption>Parameters</caption>
-        <thead>
-          <tr><th scope="col">Parameter</th><th scope="col">Description</th></tr>
-        </thead>
-        <tbody>
-          {VISIBLE_PARAMETERS.map((parameter) => (
-            <tr>
-              <th scope="row">
-                <code>{parameter.options.length ? [...parameter.options, ...parameter.secondaryOptions].join(", ") : parameter.name}</code>
-                {parameter.required && <small>Required</small>}
-              </th>
-              <td>
-                <span class="source-prose">{parameter.help || parameter.name}</span>
-                {parameter.defaultKind === "value" && parameter.default !== null && parameter.default !== false && (
-                  <small>Default: <code>{defaultLabel(parameter.defaultKind, parameter.default)}</code></small>
+{VISIBLE_PARAMETERS.length > 0 && (
+  <div
+    aria-label="Reference table"
+    class="reference-table-wrap"
+    role="region"
+    tabindex="0"
+  >
+    <table class="reference-table">
+      <caption>Parameters</caption>
+      <thead>
+        <tr>
+          <th scope="col">Parameter</th>
+          <th scope="col">Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        {VISIBLE_PARAMETERS.map((parameter) => (
+          <tr>
+            <th scope="row">
+              <code>
+                {parameter.options.length
+                  ? [...parameter.options, ...parameter.secondaryOptions].join(
+                      ", ",
+                    )
+                  : parameter.name}
+              </code>
+              {parameter.required && <small>Required</small>}
+            </th>
+            <td>
+              <span class="source-prose">
+                {parameter.help || parameter.name}
+              </span>
+              {parameter.defaultKind === "value" &&
+                parameter.default !== null &&
+                parameter.default !== false && (
+                  <small>
+                    Default:{" "}
+                    <code>
+                      {defaultLabel(parameter.defaultKind, parameter.default)}
+                    </code>
+                  </small>
                 )}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  )
-}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+)}

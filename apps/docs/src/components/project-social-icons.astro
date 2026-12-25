@@ -1,6 +1,6 @@
 ---
-import SocialIcons from "@astrojs/starlight/components/SocialIcons.astro";
 import { Icon } from "@astrojs/starlight/components";
+import SocialIcons from "@astrojs/starlight/components/SocialIcons.astro";
 
 import { isWikiProjectPath } from "../lib/paths";
 ---
@@ -10,4 +10,6 @@ import { isWikiProjectPath } from "../lib/paths";
     <span class="sr-only">GitHub</span>
     <Icon name="github" />
   </a>
-) : <SocialIcons />}
+) : (
+  <SocialIcons />
+)}
