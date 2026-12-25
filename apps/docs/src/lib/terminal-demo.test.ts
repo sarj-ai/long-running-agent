@@ -125,7 +125,7 @@ await test("submitted terminal control sequences cannot survive in echoed user t
   connect(demo);
   demo.submit("say \u{1B}]52;c;clipboard\u{7} \u{9B}2J hello\nworld");
   const command = demo.currentPane.lines.at(-1)?.text ?? "";
-  assert.equal(/\p{Cc}/u.test(command), false);
+  assert.doesNotMatch(command, /\p{Cc}/u);
   assert.match(command, /hello world/u);
   context.mock.timers.runAll();
   assert.equal(demo.currentPane.busy, false);
@@ -442,10 +442,7 @@ await test("renames are printable and bounded while invalid or detached selectio
   connect(demo);
   demo.renameTab(`\u{1B}]title\u{7} ${"🦊".repeat(40)}`);
   demo.renamePane("\u{1B}[2J Agent\u{7}");
-  assert.equal(
-    /\p{Cc}/u.test(demo.currentTab.name + demo.currentPane.name),
-    false,
-  );
+  assert.doesNotMatch(demo.currentTab.name + demo.currentPane.name, /\p{Cc}/u);
   assert.equal(
     [...new Intl.Segmenter().segment(demo.currentTab.name)].length,
     30,

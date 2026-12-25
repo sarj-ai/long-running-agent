@@ -27,7 +27,7 @@ class Clock:
         self.now += amount
 
 
-class ScriptedRunner:  # sarj-noqa: SARJ428 -- Only this module scripts cloud and SSH responses; it has no cross-module users.
+class ScriptedRunner:
     def __init__(self, responses: Sequence[tuple[int, str, str] | BaseException]) -> None:
         self.responses = list(responses)
         self.commands: list[list[str]] = []

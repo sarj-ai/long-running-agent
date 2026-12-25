@@ -24,7 +24,10 @@ const CANONICAL = `${SITE_ORIGIN}/engineering/projects/wiki/`;
       { tag: "title", content: "Wiki · Sarj Engineering" },
       { tag: "link", attrs: { rel: "canonical", href: CANONICAL } },
       { tag: "meta", attrs: { property: "og:url", content: CANONICAL } },
-      { tag: "meta", attrs: { property: "og:site_name", content: "Sarj Engineering" } },
+      {
+        tag: "meta",
+        attrs: { property: "og:site_name", content: "Sarj Engineering" },
+      },
     ],
   }}
   sidebar={[
@@ -36,18 +39,52 @@ const CANONICAL = `${SITE_ORIGIN}/engineering/projects/wiki/`;
       <h1>Wiki</h1>
       <p class="wiki-summary">{WIKI_DESCRIPTION}</p>
       <div class="wiki-actions">
-        <a aria-label="Demo (read-only, no sign-in)" class="wiki-primary" href="https://wiki.sarj.ai/demo">Demo <span aria-hidden="true">↗</span></a>
+        <a
+          aria-label="Demo (read-only, no sign-in)"
+          class="wiki-primary"
+          href="https://wiki.sarj.ai/demo"
+        >
+          Demo <span aria-hidden="true">↗</span>
+        </a>
       </div>
     </header>
-    <a aria-label="Open the Wiki demo" class="wiki-screenshot" href="https://wiki.sarj.ai/demo">
-      <Image alt="Wiki showing the Numbers Every Programmer Should Know document in light mode." class="wiki-screenshot-light" decoding="async" fetchpriority="high" format="webp" loading="eager" quality={85} sizes="(min-width: 80rem) 62rem, (min-width: 50rem) calc(100vw - 22rem), calc(100vw - 2rem)" src={WIKI_LIGHT} widths={[640, 960, 1440]} />
-      <Image alt="Wiki showing the Numbers Every Programmer Should Know document in dark mode." class="wiki-screenshot-dark" decoding="async" fetchpriority="high" format="webp" loading="eager" quality={85} sizes="(min-width: 80rem) 62rem, (min-width: 50rem) calc(100vw - 22rem), calc(100vw - 2rem)" src={WIKI_DARK} widths={[640, 960, 1440]} />
+    <a
+      aria-label="Open the Wiki demo"
+      class="wiki-screenshot"
+      href="https://wiki.sarj.ai/demo"
+    >
+      <Image
+        alt="Wiki showing the Numbers Every Programmer Should Know document in light mode."
+        class="wiki-screenshot-light"
+        decoding="async"
+        fetchpriority="high"
+        format="webp"
+        loading="eager"
+        quality={85}
+        sizes="(min-width: 80rem) 62rem, (min-width: 50rem) calc(100vw - 22rem), calc(100vw - 2rem)"
+        src={WIKI_LIGHT}
+        widths={[640, 960, 1440]}
+      />
+      <Image
+        alt="Wiki showing the Numbers Every Programmer Should Know document in dark mode."
+        class="wiki-screenshot-dark"
+        decoding="async"
+        fetchpriority="high"
+        format="webp"
+        loading="eager"
+        quality={85}
+        sizes="(min-width: 80rem) 62rem, (min-width: 50rem) calc(100vw - 22rem), calc(100vw - 2rem)"
+        src={WIKI_DARK}
+        widths={[640, 960, 1440]}
+      />
     </a>
     <nav aria-label="Wiki links" class="wiki-links">
-        <a href="https://wiki.sarj.ai/">Open Wiki</a>
-        <a href="https://github.com/sarj-ai/wiki/issues">Issues</a>
-        <a href="https://github.com/sarj-ai/wiki/blob/main/LICENSE">MIT license</a>
-        <a href={NUNITO_LICENSE}>Font license</a>
+      <a href="https://wiki.sarj.ai/">Open Wiki</a>
+      <a href="https://github.com/sarj-ai/wiki/issues">Issues</a>
+      <a href="https://github.com/sarj-ai/wiki/blob/main/LICENSE">
+        MIT license
+      </a>
+      <a href={NUNITO_LICENSE}>Font license</a>
     </nav>
   </article>
 </StarlightPage>

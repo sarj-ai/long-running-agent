@@ -314,7 +314,8 @@ function activeScriptNonces(sources: readonly string[]): ReadonlySet<string> {
         attributes.set(name, match.at(2) ?? match.at(3) ?? match.at(4) ?? "");
       cursor = match.index + match[0].length;
     }
-    if (!/^[\t\n\f\r ]*\/?[\t\n\f\r ]*$/u.test(source.slice(cursor))) continue;
+    if (!/^[\t\n\f\r ]*(?:\/[\t\n\f\r ]*)?$/u.test(source.slice(cursor)))
+      continue;
     const rawType = attributes.get("type") ?? "";
     const type = /^[A-Za-z/]*$/u.test(rawType)
       ? rawType.toLowerCase()

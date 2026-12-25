@@ -1,39 +1,100 @@
-<section aria-label="Interactive terminal demo" class="terminal-demo not-content" data-terminal-demo>
+<section
+  aria-label="Interactive terminal demo"
+  class="terminal-demo not-content"
+  data-terminal-demo
+>
   <div class="demo-start" data-demo-start-panel>
-    <p data-demo-loading role="status">Loading terminal…</p>
-    <button data-demo-start hidden type="button">Retry terminal demo</button>
-    <p data-demo-error hidden role="status">The demo could not load. Try again.</p>
+    <p data-demo-loading role="status">
+      Loading terminal…
+    </p>
+    <button data-demo-start hidden type="button">
+      Retry terminal demo
+    </button>
+    <p data-demo-error hidden role="status">
+      The demo could not load. Try again.
+    </p>
   </div>
   <div data-demo-content hidden>
-  <div class="demo-help">
-    <div data-instructions>
-      <p class="demo-instructions">Click the terminal to use shortcuts.</p>
-      <dl class="demo-shortcuts">
-        <div><dt><kbd>Option</kbd> + <kbd>←</kbd> / <kbd>→</kbd></dt><dd>Switch panes / tabs</dd></div>
-        <div><dt><kbd>Option</kbd> + <kbd>N</kbd></dt><dd>New tab</dd></div>
-        <div><dt><kbd>Option</kbd> + <kbd>R</kbd></dt><dd>Rename tab</dd></div>
-        <div><dt><kbd>Option</kbd> + <kbd>D</kbd></dt><dd>Detach</dd></div>
-      </dl>
+    <div class="demo-help">
+      <div data-instructions>
+        <p class="demo-instructions">Click the terminal to use shortcuts.</p>
+        <dl class="demo-shortcuts">
+          <div>
+            <dt>
+              <kbd>Option</kbd> + <kbd>←</kbd> / <kbd>→</kbd>
+            </dt>
+            <dd>Switch panes / tabs</dd>
+          </div>
+          <div>
+            <dt>
+              <kbd>Option</kbd> + <kbd>N</kbd>
+            </dt>
+            <dd>New tab</dd>
+          </div>
+          <div>
+            <dt>
+              <kbd>Option</kbd> + <kbd>R</kbd>
+            </dt>
+            <dd>Rename tab</dd>
+          </div>
+          <div>
+            <dt>
+              <kbd>Option</kbd> + <kbd>D</kbd>
+            </dt>
+            <dd>Detach</dd>
+          </div>
+        </dl>
+      </div>
     </div>
-  </div>
-  <div class="demo-viewport"><div class="demo-terminal" data-terminal></div></div>
-  <footer class="demo-footer">
-    <span>Interactive demo · sample data · runs locally</span>
-    <div aria-label="Sample terminal tabs" class="demo-accessible-tabs" data-accessible-tabs inert role="tablist"></div>
-    <div class="demo-actions">
-      <button data-submit disabled type="button">Connect ↵</button>
-      <button data-detach disabled inert type="button">Detach</button>
-      <button data-reset disabled type="button">Reset</button>
+    <div class="demo-viewport">
+      <div class="demo-terminal" data-terminal></div>
     </div>
-  </footer>
-  <pre aria-label="Current sample terminal transcript" aria-live="off" class="demo-sr-only" data-transcript></pre>
-  <p aria-atomic="true" aria-live="polite" class="demo-sr-only" data-status></p>
+    <footer class="demo-footer">
+      <span>Interactive demo · sample data · runs locally</span>
+      <div
+        aria-label="Sample terminal tabs"
+        class="demo-accessible-tabs"
+        data-accessible-tabs
+        inert
+        role="tablist"
+      ></div>
+      <div class="demo-actions">
+        <button data-submit disabled type="button">
+          Connect ↵
+        </button>
+        <button data-detach disabled inert type="button">
+          Detach
+        </button>
+        <button data-reset disabled type="button">
+          Reset
+        </button>
+      </div>
+    </footer>
+    <pre
+      aria-label="Current sample terminal transcript"
+      aria-live="off"
+      class="demo-sr-only"
+      data-transcript
+    ></pre>
+    <p
+      aria-atomic="true"
+      aria-live="polite"
+      class="demo-sr-only"
+      data-status
+    ></p>
   </div>
-  <noscript><p>Enable JavaScript to try the terminal demo. Connection commands are available above.</p></noscript>
+  <noscript>
+    <p>
+      Enable JavaScript to try the terminal demo. Connection commands are
+      available above.
+    </p>
+  </noscript>
 </section>
 
 <script>
-  for (const root of document.querySelectorAll<HTMLElement>("[data-terminal-demo]")) {
+  for (const root of document.querySelectorAll<HTMLElement>(
+    "[data-terminal-demo]",
+  )) {
     const start = root.querySelector<HTMLButtonElement>("[data-demo-start]");
     const panel = root.querySelector<HTMLElement>("[data-demo-start-panel]");
     const content = root.querySelector<HTMLElement>("[data-demo-content]");
@@ -47,7 +108,8 @@
       error.hidden = true;
       root.setAttribute("aria-busy", "true");
       try {
-        const { mountTerminalDemo } = await import("../lib/mount-terminal-demo");
+        const { mountTerminalDemo } =
+          await import("../lib/mount-terminal-demo");
         content.hidden = false;
         await mountTerminalDemo(root);
         panel.hidden = true;
@@ -62,53 +124,219 @@
         root.setAttribute("aria-busy", "false");
       }
     };
-    start?.addEventListener("click", () => { void load(); });
+    start?.addEventListener("click", () => {
+      void load();
+    });
     void load();
   }
 </script>
 
 <style>
-  @font-face { font-family: LRATerminal; src: url("/engineering/projects/lra/fonts/lra-terminal-regular.woff2") format("woff2"); font-weight: 400; font-display: block; }
-  @font-face { font-family: LRATerminal; src: url("/engineering/projects/lra/fonts/lra-terminal-bold.woff2") format("woff2"); font-weight: 700; font-display: block; }
-  .terminal-demo { margin: 1.5rem 0 2rem; min-width: 0; border: 1px solid #313244; border-radius: 0.45rem; overflow: hidden; background: #1e1e2e; color: #cdd6f4; }
-  .terminal-demo [hidden] { display: none !important; }
-  .demo-start { display: grid; justify-items: start; gap: 0.75rem; padding: 1.25rem; }
-  .demo-start p { margin: 0; }
-  .demo-start [data-demo-start] { padding-inline: 1rem; background: #cdd6f4; color: #181825; font-weight: 600; }
-  .demo-help { padding: 0.65rem 0.85rem; border-bottom: 1px solid #313244; color: #bac2de; font: 0.76rem/1.5 var(--sl-font, sans-serif); }
-  .demo-instructions { margin: 0 0 0.6rem; }
-  .demo-shortcuts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.4rem 1.25rem; margin: 0; }
-  .demo-shortcuts > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.15rem 0.55rem; }
-  .demo-shortcuts dt { color: #cdd6f4; white-space: nowrap; }
-  .demo-shortcuts dd { margin: 0; }
-  .demo-shortcuts kbd { border: 1px solid #585b70; border-radius: 0.2rem; padding: 0.05rem 0.25rem; background: #313244; color: #cdd6f4; font: 0.95em/1.5 var(--sl-font-mono, monospace); }
-  .demo-viewport { width: 100%; height: clamp(16rem, 45svh, 28rem); padding: 10px; overflow: hidden; }
-  .terminal-demo:not([data-attached=true]) :is(.demo-accessible-tabs, [data-detach]) { visibility: hidden; }
-  .demo-terminal { width: 100%; height: 100%; }
-  .demo-terminal :global(.xterm) { height: 100%; background: #1e1e2e; }
-  .demo-terminal :global(.xterm-viewport) { scrollbar-width: none; background: #1e1e2e !important; }
-  .demo-terminal :global(.xterm-helper-textarea) { font-size: 16px !important; }
-  .demo-terminal :global(.xterm:focus-within) { outline: none; }
-  .demo-footer { position: relative; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.4rem 1rem; padding: 0.4rem 0.75rem; border-top: 1px solid #313244; color: #a6adc8; font: 0.7rem/1.5 var(--sl-font, sans-serif); }
-  .demo-actions, .demo-accessible-tabs { display: flex; align-items: center; gap: 0.25rem; }
-  .demo-accessible-tabs { position: relative; min-width: 0; height: 44px; flex-basis: 100%; overflow-x: auto; scrollbar-width: none; }
-  .demo-accessible-tabs::-webkit-scrollbar { display: none; }
-  .terminal-demo :global(button) { min-width: 44px; min-height: 44px; border: 0; border-radius: 0.3rem; padding: 0.3rem 0.6rem; background: transparent; color: #cdd6f4; font: inherit; cursor: pointer; }
-  .terminal-demo :global(button:hover) { background: #313244; }
-  .terminal-demo :global(button:focus-visible) { outline: 2px solid #89b4fa; outline-offset: -2px; }
-  .terminal-demo :global(button:disabled) { opacity: 0.5; cursor: default; }
-  .demo-actions [data-submit] { min-width: 7rem; background: #cdd6f4; color: #181825; font-weight: 700; }
-  .demo-accessible-tabs :global(button) { flex: 0 0 auto; white-space: nowrap; }
-  .demo-accessible-tabs :global(button[aria-selected=true]) { background: #a6e3a1; color: #181825; }
-  .demo-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  @font-face {
+    font-family: LRATerminal;
+    src: url("/engineering/projects/lra/fonts/lra-terminal-regular.woff2")
+      format("woff2");
+    font-weight: 400;
+    font-display: block;
+  }
+  @font-face {
+    font-family: LRATerminal;
+    src: url("/engineering/projects/lra/fonts/lra-terminal-bold.woff2")
+      format("woff2");
+    font-weight: 700;
+    font-display: block;
+  }
+  .terminal-demo {
+    margin: 1.5rem 0 2rem;
+    min-width: 0;
+    border: 1px solid #313244;
+    border-radius: 0.45rem;
+    overflow: hidden;
+    background: #1e1e2e;
+    color: #cdd6f4;
+  }
+  .terminal-demo [hidden] {
+    display: none !important;
+  }
+  .demo-start {
+    display: grid;
+    justify-items: start;
+    gap: 0.75rem;
+    padding: 1.25rem;
+  }
+  .demo-start p {
+    margin: 0;
+  }
+  .demo-start [data-demo-start] {
+    padding-inline: 1rem;
+    background: #cdd6f4;
+    color: #181825;
+    font-weight: 600;
+  }
+  .demo-help {
+    padding: 0.65rem 0.85rem;
+    border-bottom: 1px solid #313244;
+    color: #bac2de;
+    font: 0.76rem/1.5 var(--sl-font, sans-serif);
+  }
+  .demo-instructions {
+    margin: 0 0 0.6rem;
+  }
+  .demo-shortcuts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.4rem 1.25rem;
+    margin: 0;
+  }
+  .demo-shortcuts > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.15rem 0.55rem;
+  }
+  .demo-shortcuts dt {
+    color: #cdd6f4;
+    white-space: nowrap;
+  }
+  .demo-shortcuts dd {
+    margin: 0;
+  }
+  .demo-shortcuts kbd {
+    border: 1px solid #585b70;
+    border-radius: 0.2rem;
+    padding: 0.05rem 0.25rem;
+    background: #313244;
+    color: #cdd6f4;
+    font: 0.95em/1.5 var(--sl-font-mono, monospace);
+  }
+  .demo-viewport {
+    width: 100%;
+    height: clamp(16rem, 45svh, 28rem);
+    padding: 10px;
+    overflow: hidden;
+  }
+  .terminal-demo:not([data-attached="true"])
+    :is(.demo-accessible-tabs, [data-detach]) {
+    visibility: hidden;
+  }
+  .demo-terminal {
+    width: 100%;
+    height: 100%;
+  }
+  .demo-terminal :global(.xterm) {
+    height: 100%;
+    background: #1e1e2e;
+  }
+  .demo-terminal :global(.xterm-viewport) {
+    scrollbar-width: none;
+    background: #1e1e2e !important;
+  }
+  .demo-terminal :global(.xterm-helper-textarea) {
+    font-size: 16px !important;
+  }
+  .demo-terminal :global(.xterm:focus-within) {
+    outline: none;
+  }
+  .demo-footer {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+    padding: 0.4rem 0.75rem;
+    border-top: 1px solid #313244;
+    color: #a6adc8;
+    font: 0.7rem/1.5 var(--sl-font, sans-serif);
+  }
+  .demo-actions,
+  .demo-accessible-tabs {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+  .demo-accessible-tabs {
+    position: relative;
+    min-width: 0;
+    height: 44px;
+    flex-basis: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .demo-accessible-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .terminal-demo :global(button) {
+    min-width: 44px;
+    min-height: 44px;
+    border: 0;
+    border-radius: 0.3rem;
+    padding: 0.3rem 0.6rem;
+    background: transparent;
+    color: #cdd6f4;
+    font: inherit;
+    cursor: pointer;
+  }
+  .terminal-demo :global(button:hover) {
+    background: #313244;
+  }
+  .terminal-demo :global(button:focus-visible) {
+    outline: 2px solid #89b4fa;
+    outline-offset: -2px;
+  }
+  .terminal-demo :global(button:disabled) {
+    opacity: 0.5;
+    cursor: default;
+  }
+  .demo-actions [data-submit] {
+    min-width: 7rem;
+    background: #cdd6f4;
+    color: #181825;
+    font-weight: 700;
+  }
+  .demo-accessible-tabs :global(button) {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+  .demo-accessible-tabs :global(button[aria-selected="true"]) {
+    background: #a6e3a1;
+    color: #181825;
+  }
+  .demo-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
   @media (min-width: 50rem) {
-    .demo-accessible-tabs { position: absolute; bottom: 100%; left: 0.75rem; width: calc(100% - 1.5rem); background: #1e1e2e; }
-    .demo-accessible-tabs:not(:focus-within) { width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .demo-accessible-tabs {
+      position: absolute;
+      bottom: 100%;
+      left: 0.75rem;
+      width: calc(100% - 1.5rem);
+      background: #1e1e2e;
+    }
+    .demo-accessible-tabs:not(:focus-within) {
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
   }
   @media (max-width: 35rem) {
-    .demo-shortcuts { grid-template-columns: 1fr; }
-    .demo-viewport { padding: 6px; }
-    .demo-footer { gap: 0.25rem 0.5rem; }
-    .demo-footer > span { flex-basis: 100%; }
+    .demo-shortcuts {
+      grid-template-columns: 1fr;
+    }
+    .demo-viewport {
+      padding: 6px;
+    }
+    .demo-footer {
+      gap: 0.25rem 0.5rem;
+    }
+    .demo-footer > span {
+      flex-basis: 100%;
+    }
   }
 </style>
