@@ -158,12 +158,6 @@ export const INTERNAL_APPS = [
     description: "Exercise voice-agent conversations in the simulator.",
   },
   {
-    name: "Text to Speech",
-    href: "https://tts.sarj.ai/",
-    category: "AI & testing",
-    description: "Open the text-to-speech testing workspace.",
-  },
-  {
     name: "Demo Hub",
     href: "https://demo.sarj.ai/",
     category: "AI & testing",
