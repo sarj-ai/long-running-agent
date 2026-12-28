@@ -56,6 +56,20 @@
       "count": 1
     },
     {
+      "fingerprint": "7b7f0d2bb76aa1af51de49700f76d9bc4ae9429647a4d733e1f63ced8b1ad3ec",
+      "source": "oxlint",
+      "ruleId": "@sarj/no-non-exhaustive-union-branch",
+      "path": "apps/docs/src/lib/mount-terminal-demo.ts",
+      "count": 1
+    },
+    {
+      "fingerprint": "9abac0eb0e43fdfa660fd296441b8b0e25c7a9b271f4cd459431aedf6a462aad",
+      "source": "oxlint",
+      "ruleId": "@sarj/no-non-exhaustive-union-branch",
+      "path": "apps/docs/src/lib/terminal-screen.ts",
+      "count": 1
+    },
+    {
       "fingerprint": "fd54cc66b4f1a6a89b3c8799b0ea2aa57bba7ed6a37c5ad3429abe2bdcbc069a",
       "source": "oxlint",
       "ruleId": "@sarj/no-unbounded-promise-all-fanout",
