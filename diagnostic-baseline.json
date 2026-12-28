@@ -1,9 +1,9 @@
 {
   "schemaVersion": 2,
   "provenance": {
-    "bundleVersion": "9.918.0",
+    "bundleVersion": "9.986.0",
     "consumerBaseSha": "8123036e97b7e450d5a0f35f79bf376e5be5af26",
-    "catalogDigest": "fd8ff1fec7e85409bd3c0b5b987a362517103e7b93a2af5e375bb4811fc8b94f"
+    "catalogDigest": "e64536239f8642bab0b2f4da4be7012aade425774bc496a45d337277be41f43c"
   },
   "diagnostics": [
     {
@@ -52,6 +52,20 @@
       "fingerprint": "02f26390b0633908293288e7ca9050752efdb562e7a03d9647f4b8a34b09aae1",
       "source": "oxlint",
       "ruleId": "@sarj/no-logical-or-fallback",
+      "path": "apps/docs/src/lib/terminal-screen.ts",
+      "count": 1
+    },
+    {
+      "fingerprint": "7b7f0d2bb76aa1af51de49700f76d9bc4ae9429647a4d733e1f63ced8b1ad3ec",
+      "source": "oxlint",
+      "ruleId": "@sarj/no-non-exhaustive-union-branch",
+      "path": "apps/docs/src/lib/mount-terminal-demo.ts",
+      "count": 1
+    },
+    {
+      "fingerprint": "9abac0eb0e43fdfa660fd296441b8b0e25c7a9b271f4cd459431aedf6a462aad",
+      "source": "oxlint",
+      "ruleId": "@sarj/no-non-exhaustive-union-branch",
       "path": "apps/docs/src/lib/terminal-screen.ts",
       "count": 1
     },
